@@ -35,8 +35,8 @@ export const seventhAndFranklin: FeaturedProject = {
   ],
   bullets: [],
   image: {
-    src: "/images/seventh-franklin-exterior.jpg",
-    alt: "Exterior rendering of Seventh & Franklin Phase 1 in Downtown Boise, with the historic brick residence beside a contemporary townhome addition.",
+    src: "/images/seventh-franklin-campus-dawn.jpg",
+    alt: "Seventh & Franklin at dawn in Downtown Boise, the historic brick residence and contemporary townhome together, with the Idaho State Capitol beyond autumn trees.",
   },
   href: "/projects/seventh-franklin",
   externalUrl: "https://seventhandfranklin.com",
