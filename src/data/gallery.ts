@@ -1,25 +1,21 @@
 import type { ImageMetadata } from "astro";
 
-import seventhFranklinExterior from "../assets/images/seventh-franklin-exterior.jpg";
-import seventhFranklinDusk from "../assets/images/seventh-franklin-dusk.jpg";
-import seventhFranklinLiving from "../assets/images/seventh-franklin-living-room.jpg";
-import seventhFranklinRoof from "../assets/images/seventh-franklin-roof-deck.jpg";
-import seventhFranklinTerrace from "../assets/images/seventh-franklin-terrace.jpg";
+import seventhFranklinCampusDawn from "../assets/images/seventh-franklin-campus-dawn.jpg";
+import seventhFranklinCampusBlueHour from "../assets/images/seventh-franklin-campus-blue-hour.jpg";
+import seventhFranklinPhase1Dawn from "../assets/images/seventh-franklin-phase1-dawn.jpg";
+import seventhFranklinPhase1Street from "../assets/images/seventh-franklin-phase1-street.jpg";
 
-import seventhFranklinPhase201 from "../assets/images/seventh-franklin-phase2-01.jpg";
-import seventhFranklinPhase202 from "../assets/images/seventh-franklin-phase2-02.jpg";
+import seventhFranklinPhase2BlueHour from "../assets/images/seventh-franklin-phase2-blue-hour.jpg";
+import seventhFranklinPhase2Daytime from "../assets/images/seventh-franklin-phase2-daytime.jpg";
 import seventhFranklinPhase2Kitchen from "../assets/images/seventh-franklin-phase2-kitchen.jpg";
 import seventhFranklinPhase2Dining from "../assets/images/seventh-franklin-phase2-dining.jpg";
 import seventhFranklinPhase2Stair from "../assets/images/seventh-franklin-phase2-stair.jpg";
-import seventhFranklinPhase2Range from "../assets/images/seventh-franklin-phase2-range.jpg";
-import seventhFranklinPhase2FireplaceDetail from "../assets/images/seventh-franklin-phase2-fireplace-detail.jpg";
 import seventhFranklinPhase2BonusRoom from "../assets/images/seventh-franklin-phase2-bonus-room.jpg";
-import seventhFranklinPhase2RoofDeck from "../assets/images/seventh-franklin-phase2-roof-deck.jpg";
-import seventhFranklinPhase2DeckFireplace from "../assets/images/seventh-franklin-phase2-deck-fireplace.jpg";
-import seventhFranklinPhase2PrimaryBath from "../assets/images/seventh-franklin-phase2-primary-bath.jpg";
 import seventhFranklinPhase2Bedroom from "../assets/images/seventh-franklin-phase2-bedroom.jpg";
-import seventhFranklinPhase2LivingFireplace from "../assets/images/seventh-franklin-phase2-living-fireplace.jpg";
-import seventhFranklinPhase2KitchenLong from "../assets/images/seventh-franklin-phase2-kitchen-long.jpg";
+import seventhFranklinPhase2RoofDeck from "../assets/images/seventh-franklin-phase2-roof-deck.jpg";
+import seventhFranklinPhase2PrimaryBath from "../assets/images/seventh-franklin-phase2-primary-bath.jpg";
+import seventhFranklinPhase2Living from "../assets/images/seventh-franklin-phase2-living.jpg";
+import seventhFranklinPhase2KitchenWide from "../assets/images/seventh-franklin-phase2-kitchen-wide.jpg";
 
 import seventhFranklinPhase301 from "../assets/images/seventh-franklin-phase3-01.jpg";
 import seventhFranklinPhase302 from "../assets/images/seventh-franklin-phase3-02.jpg";
@@ -64,43 +60,40 @@ export type GalleryImage = {
   caption: string;
 };
 
+export const seventhFranklinHero: GalleryImage = {
+  src: seventhFranklinCampusDawn,
+  alt: "Seventh & Franklin at dawn in Downtown Boise, the historic brick residence and contemporary townhome together, with the Idaho State Capitol beyond autumn trees.",
+  caption: "Seventh & Franklin",
+};
+
+export const seventhFranklinCover: GalleryImage = {
+  src: seventhFranklinCampusBlueHour,
+  alt: "Seventh & Franklin at blue hour in Downtown Boise, the historic brick residence beside the contemporary townhome with the lights on.",
+  caption: "Seventh & Franklin",
+};
+
 export const seventhFranklinGallery: GalleryImage[] = [
   {
-    src: seventhFranklinExterior,
-    alt: "Exterior rendering of Seventh & Franklin Phase 1 in Downtown Boise, with the historic brick residence beside a contemporary townhome addition.",
+    src: seventhFranklinPhase1Dawn,
+    alt: "Seventh & Franklin Phase 1 at dawn in Downtown Boise, the historic brick residence with its chimney and columned porch beside the contemporary townhome.",
     caption: "Seventh & Franklin Phase 1",
   },
   {
-    src: seventhFranklinDusk,
-    alt: "Dusk rendering of Seventh & Franklin Phase 1 in Downtown Boise, with illuminated interiors and rooftop terraces.",
-    caption: "Seventh & Franklin Phase 1",
-  },
-  {
-    src: seventhFranklinLiving,
-    alt: "Living room rendering at Seventh & Franklin Phase 1 in Downtown Boise.",
-    caption: "Seventh & Franklin Phase 1",
-  },
-  {
-    src: seventhFranklinRoof,
-    alt: "Roof deck rendering at Seventh & Franklin Phase 1 in Downtown Boise.",
-    caption: "Seventh & Franklin Phase 1",
-  },
-  {
-    src: seventhFranklinTerrace,
-    alt: "Terrace rendering at Seventh & Franklin Phase 1 in Downtown Boise.",
+    src: seventhFranklinPhase1Street,
+    alt: "Street view of Seventh & Franklin Phase 1 in Downtown Boise, with pedestrians, a cyclist, and a car along the townhomes.",
     caption: "Seventh & Franklin Phase 1",
   },
 ];
 
 export const seventhFranklinPhase2Gallery: GalleryImage[] = [
   {
-    src: seventhFranklinPhase201,
-    alt: "Exterior rendering of Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
+    src: seventhFranklinPhase2BlueHour,
+    alt: "Seventh & Franklin Phase 2 at blue hour in Downtown Boise, the brick townhome with balconies and a lit roof terrace.",
     caption: "Seventh & Franklin Phase 2",
   },
   {
-    src: seventhFranklinPhase202,
-    alt: "Street elevation rendering of Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
+    src: seventhFranklinPhase2Daytime,
+    alt: "Daytime view of the Seventh & Franklin Phase 2 townhome in Downtown Boise, with autumn leaves over the brick facade and balconies.",
     caption: "Seventh & Franklin Phase 2",
   },
   {
@@ -119,33 +112,18 @@ export const seventhFranklinPhase2Gallery: GalleryImage[] = [
     caption: "Seventh & Franklin Phase 2",
   },
   {
-    src: seventhFranklinPhase2Range,
-    alt: "Gas range and hood set into a marble backsplash, with cream cabinets, at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
-    caption: "Seventh & Franklin Phase 2",
-  },
-  {
-    src: seventhFranklinPhase2FireplaceDetail,
-    alt: "Fireplace with a dark veined stone surround and a fire burning at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
-    caption: "Seventh & Franklin Phase 2",
-  },
-  {
     src: seventhFranklinPhase2BonusRoom,
-    alt: "Bonus room with a wood wet bar, dark tile backsplash, and sliding doors to a balcony at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
+    alt: "Bonus room with a wood wet bar, dark tile backsplash, and doors to a balcony at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
     caption: "Seventh & Franklin Phase 2",
   },
   {
     src: seventhFranklinPhase2Bedroom,
-    alt: "Bedroom with pale blue walls, carpet, and a large window looking onto autumn trees at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
+    alt: "Bedroom with carpet and three windows looking toward the Idaho State Capitol at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
     caption: "Seventh & Franklin Phase 2",
   },
   {
     src: seventhFranklinPhase2RoofDeck,
     alt: "Covered roof deck with a tile floor and black railing, looking out on autumn trees, at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
-    caption: "Seventh & Franklin Phase 2",
-  },
-  {
-    src: seventhFranklinPhase2DeckFireplace,
-    alt: "Brick fireplace on the tiled roof deck, with autumn trees beyond, at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
     caption: "Seventh & Franklin Phase 2",
   },
   {
@@ -343,18 +321,19 @@ export const homeHero: GalleryImage = {
 };
 
 export const homeBand: GalleryImage = {
-  src: seventhFranklinPhase2LivingFireplace,
+  src: seventhFranklinPhase2Living,
   alt: "Living room with a herringbone wood floor and a dark stone fireplace at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
   caption: "Seventh & Franklin Phase 2",
 };
 
 export const contactHero: GalleryImage = {
-  src: seventhFranklinPhase2KitchenLong,
+  src: seventhFranklinPhase2KitchenWide,
   alt: "Long view down the kitchen, with a marble island and cream cabinets, at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
   caption: "Seventh & Franklin Phase 2",
 };
 
 export function tileCover(id: string): GalleryImage {
+  if (id === "seventh-franklin") return seventhFranklinCover;
   if (id === "midtown-heights") return midtownHeightsGallery[1];
   return galleriesById[id as keyof typeof galleriesById][0];
 }

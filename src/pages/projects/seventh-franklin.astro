@@ -7,15 +7,16 @@ import { site } from "../../data/site";
 import { seventhAndFranklin, seventhFranklinPhases } from "../../data/projects";
 import {
   seventhFranklinGallery,
+  seventhFranklinHero,
   seventhFranklinPhase2Gallery,
   seventhFranklinPhase3Gallery,
 } from "../../data/gallery";
 import type { GalleryImage } from "../../data/gallery";
 
 const project = seventhAndFranklin;
-const hero = seventhFranklinGallery[0];
+const hero = seventhFranklinHero;
 const phaseGalleries: GalleryImage[][] = [
-  seventhFranklinGallery.slice(1),
+  seventhFranklinGallery,
   seventhFranklinPhase2Gallery,
   seventhFranklinPhase3Gallery,
 ];
@@ -23,55 +24,114 @@ const phaseGalleries: GalleryImage[][] = [
 type GalleryFrame = {
   portrait: boolean;
   colSpan: number;
-  cinematic: boolean;
+  /** Set when a tile should keep a ratio other than 3:2. Width / height. */
+  aspectRatio?: string;
 };
 
-// A clearly portrait photo spans two rows on the right at its own aspect ratio.
-// The three images before it are bonus room, bedroom, then the roof deck, so the
-// bath after the portrait sits under the roof deck. The image before that group
-// spans the row when the count would otherwise put the portrait on the left.
+const PORTRAIT_RATIO = 1.25;
+// Taller than 3:2, but not a portrait. Paired together these share one ratio
+// so the row matches and the photos are not cropped down to 3:2.
+const TALL_RATIO = 0.8;
+
+function isPortrait(image: GalleryImage): boolean {
+  return image.src.height / image.src.width > PORTRAIT_RATIO;
+}
+
+// Portraits span two rows on the right at their own aspect ratio. When that
+// would leave one tile alone on the last row, the last landscape that can
+// start a row widens across both columns so the grid closes on a full row.
 function framesFor(images: GalleryImage[]): GalleryFrame[] {
-  const portraitIndex = images.findIndex((image) => image.src.height / image.src.width > 1.25);
-  if (portraitIndex < 4) {
-    return images.map((_, index) => ({
-      portrait: false,
-      colSpan: images.length % 2 === 1 && index === images.length - 1 ? 2 : 1,
-      cinematic: images.length % 2 === 1 && index === images.length - 1,
-    }));
+  const portraits = images.map(isPortrait);
+
+  if (!portraits.some(Boolean)) {
+    return images.map(() => ({ portrait: false, colSpan: 1 }));
   }
 
-  const bridge = portraitIndex - 4;
-  const frames: GalleryFrame[] = [];
-  let row = 0;
-  let col = 0;
-  const occupied = new Set<string>();
+  const place = (bridgeIndex: number) => {
+    const occupied = new Set<string>();
+    let row = 0;
+    let col = 0;
+    const placed: { index: number; row: number; col: number; colSpan: number; portrait: boolean }[] = [];
 
-  const advance = () => {
-    while (occupied.has(`${row}:${col}`)) {
-      col += 1;
+    const advance = () => {
+      while (occupied.has(`${row}:${col}`)) {
+        col += 1;
+        if (col > 1) {
+          col = 0;
+          row += 1;
+        }
+      }
+    };
+
+    for (let index = 0; index < images.length; index++) {
+      advance();
+      const portrait = portraits[index];
+      const colSpan = index === bridgeIndex && col === 0 ? 2 : 1;
+      occupied.add(`${row}:${col}`);
+      if (colSpan === 2) occupied.add(`${row}:${col + 1}`);
+      if (portrait) occupied.add(`${row + 1}:${col}`);
+      placed.push({ index, row, col, colSpan, portrait });
+      col += colSpan;
       if (col > 1) {
         col = 0;
         row += 1;
       }
     }
+
+    return placed;
   };
 
-  for (let index = 0; index < images.length; index++) {
-    advance();
-    const portrait = index === portraitIndex;
-    const colSpan = index === bridge && col === 0 ? 2 : 1;
-    occupied.add(`${row}:${col}`);
-    if (colSpan === 2) occupied.add(`${row}:${col + 1}`);
-    if (portrait) occupied.add(`${row + 1}:${col}`);
-    frames.push({ portrait, colSpan, cinematic: false });
-    col += colSpan;
-    if (col > 1) {
-      col = 0;
-      row += 1;
+  const blockedOnTheRight = (
+    item: { row: number; col: number },
+    placed: { row: number; col: number; portrait: boolean }[],
+  ) =>
+    placed.some(
+      (other) => other.portrait && other.col === 1 && (other.row === item.row || other.row === item.row - 1),
+    );
+
+  const portraitCount = portraits.filter(Boolean).length;
+  const needsBridge = (images.length + portraitCount) % 2 === 1;
+  const trial = place(-1);
+  let bridgeIndex = -1;
+  if (needsBridge) {
+    for (const item of trial) {
+      // Widening the final tile is the orphaned stretch. Use an earlier row instead.
+      if (item.portrait || item.col !== 0 || item.index === images.length - 1) continue;
+      if (blockedOnTheRight(item, trial)) continue;
+      bridgeIndex = item.index;
     }
   }
 
-  return frames;
+  const placed = place(bridgeIndex);
+  const byRow = new Map<number, number[]>();
+  for (const item of placed) {
+    if (item.portrait || item.colSpan === 2) continue;
+    const row = byRow.get(item.row) ?? [];
+    row.push(item.index);
+    byRow.set(item.row, row);
+  }
+
+  const sharedAspect = new Map<number, string>();
+  for (const indexes of byRow.values()) {
+    const ratios = indexes.map((index) => images[index].src.height / images[index].src.width);
+    if (!ratios.every((ratio) => ratio > TALL_RATIO)) continue;
+    const widest = indexes.reduce((best, index) =>
+      images[index].src.height / images[index].src.width <
+      images[best].src.height / images[best].src.width
+        ? index
+        : best,
+    );
+    const ratio = `${images[widest].src.width} / ${images[widest].src.height}`;
+    for (const index of indexes) sharedAspect.set(index, ratio);
+  }
+
+  return placed.map((item) => ({
+    portrait: item.portrait,
+    colSpan: item.colSpan,
+    aspectRatio: item.portrait
+      ? `${images[item.index].src.width} / ${images[item.index].src.height}`
+      : sharedAspect.get(item.index),
+  }));
 }
 ---
 
@@ -146,17 +206,11 @@ function framesFor(images: GalleryImage[]): GalleryFrame[] {
                     "relative overflow-hidden bg-ink",
                     frame.portrait
                       ? "sm:row-span-2"
-                      : frame.cinematic
-                        ? "aspect-[3/2] sm:col-span-2 sm:aspect-[2/1]"
-                        : frame.colSpan === 2
-                          ? "aspect-[3/2] sm:col-span-2"
-                          : "aspect-[3/2]",
+                      : frame.colSpan === 2
+                        ? "aspect-[3/2] sm:col-span-2"
+                        : !frame.aspectRatio && "aspect-[3/2]",
                   ]}
-                  style={
-                    frame.portrait
-                      ? { aspectRatio: `${image.src.width} / ${image.src.height}` }
-                      : undefined
-                  }
+                  style={frame.aspectRatio ? { aspectRatio: frame.aspectRatio } : undefined}
                 >
                   <SmartImage
                     src={image.src}
