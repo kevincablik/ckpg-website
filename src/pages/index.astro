@@ -14,7 +14,8 @@ import { homeBand, homeHero } from "../data/gallery";
   image="/images/midrvr-02.jpg"
   imageAlt={homeHero.alt}
 >
-  <section class="relative min-h-[100svh] overflow-hidden bg-ink text-paper">
+  {/* Zoom from the top so the empty foreground road is only a sliver. The phone frame is taller, so it scales a little more. */}
+  <section class="relative min-h-[100svh] overflow-hidden bg-ink text-paper [&_img]:origin-top [&_img]:scale-[1.34] [&_img]:object-top md:[&_img]:scale-[1.28]">
     <BleedPhoto src={homeHero.src} alt={homeHero.alt} priority />
     <div class="absolute inset-0 bg-ink/30"></div>
     <div class="relative mx-auto flex min-h-[100svh] max-w-3xl flex-col items-center justify-center px-5 py-28 text-center">
