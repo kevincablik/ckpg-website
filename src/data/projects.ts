@@ -220,17 +220,27 @@ export const selectPortfolio = [
 export const howWeWork = [
   {
     number: "01",
-    title: "Prime locations",
-    text: "Careful site selection in highly desirable urban and infill settings—places people already want to live, with access to daily life, culture, and landscape.",
+    title: "Site selection",
+    text: "Urban and infill locations people already want to live in, close to daily life, culture, and landscape.",
   },
   {
     number: "02",
-    title: "Sophisticated design",
-    text: "Architecture and interiors that respect context, emphasize light, privacy, and outdoor living, and hold up to the neighborhoods they join.",
+    title: "Design",
+    text: "Architecture and interiors that respect the neighborhood, with an emphasis on light, privacy, and outdoor living.",
   },
   {
     number: "03",
-    title: "Quality execution",
-    text: "Construction expertise and craftsmanship at every stage, supported by thorough due diligence and the financial strength of a privately funded company.",
+    title: "Materials and craft",
+    text: "Quality materials and careful craftsmanship, chosen for how they look, feel, and last.",
+  },
+  {
+    number: "04",
+    title: "Execution",
+    text: "Hands-on oversight through construction, so every design and material choice is carried through.",
+  },
+  {
+    number: "05",
+    title: "Handover",
+    text: "A complete closeout, and a home built to last well beyond the warranty.",
   },
 ] as const;

@@ -3,6 +3,7 @@ import type { ImageMetadata } from "astro";
 import seventhFranklinAerialGoldenHour from "../assets/images/seventh-franklin-aerial-golden-hour.jpg";
 import seventhFranklinAerialTile from "../assets/images/seventh-franklin-aerial-tile.jpg";
 import seventhFranklinPhase1Dawn from "../assets/images/seventh-franklin-phase1-dawn.jpg";
+import seventhFranklinPhase1Dusk from "../assets/images/seventh-franklin-phase1-dusk.jpg";
 import seventhFranklinPhase1Street from "../assets/images/seventh-franklin-phase1-street.jpg";
 import seventhFranklinPhase1EntranceAutumn from "../assets/images/phase1-entrance-autumn.jpg";
 
@@ -17,6 +18,11 @@ import seventhFranklinPhase2RoofDeck from "../assets/images/seventh-franklin-pha
 import seventhFranklinPhase2PrimaryBath from "../assets/images/seventh-franklin-phase2-primary-bath.jpg";
 import seventhFranklinPhase2Living from "../assets/images/seventh-franklin-phase2-living.jpg";
 import seventhFranklinPhase2KitchenWide from "../assets/images/seventh-franklin-phase2-kitchen-wide.jpg";
+
+import craftDoor from "../assets/images/craft-front-door.jpg";
+import craftPorch from "../assets/images/craft-porch-columns.jpg";
+import craftCorbel from "../assets/images/craft-brick-corbel.jpg";
+import craftFacade from "../assets/images/craft-townhome-facade.jpg";
 
 import seventhFranklinPhase3AerialConstruction from "../assets/images/phase3-aerial-construction.jpg";
 import seventhFranklinPhase3AerialCapitol from "../assets/images/phase3-aerial-capitol.jpg";
@@ -76,8 +82,8 @@ export const seventhFranklinCover: GalleryImage = {
 
 export const seventhFranklinGallery: GalleryImage[] = [
   {
-    src: seventhFranklinPhase1Dawn,
-    alt: "Seventh & Franklin Phase 1 at dawn in Downtown Boise, the historic brick residence with its chimney and columned porch beside the contemporary townhome.",
+    src: seventhFranklinPhase1Dusk,
+    alt: "Dusk street view of Seventh & Franklin in Downtown Boise, the historic residence and Phase 2 townhomes beside a large autumn tree, with the Idaho State Capitol dome beyond.",
     caption: "Seventh & Franklin Phase 1",
   },
   {
@@ -327,10 +333,33 @@ export const galleriesById = {
 } as const;
 
 export const homeHero: GalleryImage = {
-  src: midrvr02,
-  alt: "Twilight aerial of MID RVR townhomes at the corner of River Street in Hailey, Idaho, with mountains beyond.",
-  caption: "MID RVR",
+  src: seventhFranklinPhase1Dawn,
+  alt: "Dusk corner of Seventh & Franklin in Downtown Boise, the historic brick residence with its columned porch and chimney, an autumn tree overhead, and the contemporary townhome beside it.",
+  caption: "Seventh & Franklin",
 };
+
+export const craftStrip: GalleryImage[] = [
+  {
+    src: craftDoor,
+    alt: "Wood front door, house numbers, and a sconce.",
+    caption: "Craft",
+  },
+  {
+    src: craftPorch,
+    alt: "Columned porch with autumn grasses.",
+    caption: "Craft",
+  },
+  {
+    src: craftCorbel,
+    alt: "Brick corbeling at a bay corner.",
+    caption: "Craft",
+  },
+  {
+    src: craftFacade,
+    alt: "Brick, siding, and a roof deck on a townhome.",
+    caption: "Craft",
+  },
+];
 
 export const homeBand: GalleryImage = {
   src: seventhFranklinPhase2Living,

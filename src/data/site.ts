@@ -6,7 +6,7 @@ export const site = {
   email: "info@ckpgdevelopment.com",
   tagline: "Prime locations · Sophisticated design · Quality execution.",
   description:
-    "CK Property Group develops thoughtfully designed, for-sale townhome communities in highly desirable urban locations. Founded by Anna and Kevin Cablik.",
+    "CK Property Group is a Boise real estate development and services company: design-focused, for-sale townhome communities and Owner's Representation.",
   foundedYear: 2014,
 } as const;
 
