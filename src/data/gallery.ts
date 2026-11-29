@@ -6,7 +6,6 @@ import seventhFranklinPhase1Dawn from "../assets/images/seventh-franklin-phase1-
 import seventhFranklinPhase1Street from "../assets/images/seventh-franklin-phase1-street.jpg";
 import seventhFranklinPhase1EntranceAutumn from "../assets/images/phase1-entrance-autumn.jpg";
 
-import seventhFranklinPhase2Aerial from "../assets/images/phase2-aerial.jpg";
 import seventhFranklinPhase2BlueHour from "../assets/images/seventh-franklin-phase2-blue-hour.jpg";
 import seventhFranklinPhase2Daytime from "../assets/images/seventh-franklin-phase2-daytime.jpg";
 import seventhFranklinPhase2StreetAutumn from "../assets/images/phase2-street-autumn.jpg";
@@ -95,11 +94,6 @@ export const seventhFranklinGallery: GalleryImage[] = [
 ];
 
 export const seventhFranklinPhase2Gallery: GalleryImage[] = [
-  {
-    src: seventhFranklinPhase2Aerial,
-    alt: "Aerial view of the Seventh & Franklin Phase 2 townhomes in Downtown Boise, with the historic residence at the corner.",
-    caption: "Seventh & Franklin Phase 2",
-  },
   {
     src: seventhFranklinPhase2BlueHour,
     alt: "Seventh & Franklin Phase 2 at blue hour in Downtown Boise, the brick townhome with balconies and a lit roof terrace.",
