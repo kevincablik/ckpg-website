@@ -9,9 +9,10 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   wide?: boolean;
+  imageClass?: string;
 }
 
-const { href, name, line, src, alt, wide = false } = Astro.props;
+const { href, name, line, src, alt, wide = false, imageClass } = Astro.props;
 ---
 
 <a href={href} class="group block bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
@@ -20,6 +21,7 @@ const { href, name, line, src, alt, wide = false } = Astro.props;
       <SmartImage
         src={src}
         alt={alt}
+        class={imageClass}
         sizes="(min-width: 768px) 46vw, 100vw"
         widths={[640, 960, 1400]}
       />

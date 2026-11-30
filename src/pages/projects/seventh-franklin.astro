@@ -142,7 +142,7 @@ function framesFor(images: GalleryImage[]): GalleryFrame[] {
   image={project.image.src}
   imageAlt={project.image.alt}
 >
-  <section class="relative flex min-h-[78svh] items-end overflow-hidden bg-ink text-paper md:min-h-[88svh]">
+  <section class="relative flex min-h-[78svh] items-end overflow-hidden bg-ink text-paper md:min-h-[88svh] [&_img]:object-[70%_center] md:[&_img]:object-[center_40%]">
     <BleedPhoto src={hero.src} alt={hero.alt} priority />
     <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-ink/25"></div>
     <div class="relative z-10 mx-auto w-full max-w-6xl px-5 pb-12 pt-32 md:px-8 md:pb-16">
