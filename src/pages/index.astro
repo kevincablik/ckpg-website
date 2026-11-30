@@ -36,8 +36,9 @@ import { craftStrip, homeBand, homeHero } from "../data/gallery";
   <section class="bg-paper">
     <div class="mx-auto max-w-2xl px-5 py-24 text-center md:px-8 md:py-36">
       <p class="eyebrow">What we build</p>
-      <h2 class="font-display mt-4 text-4xl leading-[1.05] tracking-tight md:text-6xl">
-        Design, craft, and endurance.
+      <h2 class="font-display mt-4 text-3xl leading-[1.12] tracking-tight sm:text-5xl md:text-6xl">
+        <span class="block">Designed with intent.</span>
+        <span class="block">Built to endure.</span>
       </h2>
       <p class="mt-8 text-base font-light leading-relaxed text-ink-soft md:text-lg">
         CK Property Group develops design-focused, for-sale townhome communities in prime urban and infill locations. The homes favor light, privacy, and outdoor living, and are built with quality materials and careful craft. Beyond our warranty, our builds endure.
@@ -65,7 +66,9 @@ import { craftStrip, homeBand, homeHero } from "../data/gallery";
 
   <section>
     <div class="relative min-h-[72svh] bg-ink md:min-h-[84svh]">
-      <BleedPhoto src={homeBand.src} alt={homeBand.alt} />
+      <div class="absolute inset-0 [&_img]:object-[22%_38%] md:[&_img]:object-[center_38%]">
+        <BleedPhoto src={homeBand.src} alt={homeBand.alt} />
+      </div>
       <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/60 to-transparent px-5 pb-8 pt-24 text-center md:pb-10">
         <p class="eyebrow text-paper/85">{homeBand.caption}</p>
       </div>

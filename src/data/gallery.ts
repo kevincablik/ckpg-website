@@ -17,6 +17,7 @@ import seventhFranklinPhase2Bedroom from "../assets/images/seventh-franklin-phas
 import seventhFranklinPhase2RoofDeck from "../assets/images/seventh-franklin-phase2-roof-deck.jpg";
 import seventhFranklinPhase2PrimaryBath from "../assets/images/seventh-franklin-phase2-primary-bath.jpg";
 import seventhFranklinPhase2Living from "../assets/images/seventh-franklin-phase2-living.jpg";
+import seventhFranklinPhase2KitchenIsland from "../assets/images/seventh-franklin-phase2-kitchen-island.jpg";
 import seventhFranklinPhase2KitchenWide from "../assets/images/seventh-franklin-phase2-kitchen-wide.jpg";
 
 import craftDoor from "../assets/images/craft-front-door.jpg";
@@ -112,6 +113,11 @@ export const seventhFranklinPhase2Gallery: GalleryImage[] = [
   {
     src: seventhFranklinPhase2Kitchen,
     alt: "Kitchen with a marble-clad island and range wall at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
+    caption: "Seventh & Franklin Phase 2",
+  },
+  {
+    src: seventhFranklinPhase2Living,
+    alt: "Living room with a herringbone wood floor and a dark stone fireplace at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
     caption: "Seventh & Franklin Phase 2",
   },
   {
@@ -362,8 +368,8 @@ export const craftStrip: GalleryImage[] = [
 ];
 
 export const homeBand: GalleryImage = {
-  src: seventhFranklinPhase2Living,
-  alt: "Living room with a herringbone wood floor and a dark stone fireplace at Seventh & Franklin Phase 2, Building B, in Downtown Boise.",
+  src: seventhFranklinPhase2KitchenIsland,
+  alt: "Kitchen with marble waterfall island, Seventh & Franklin.",
   caption: "Seventh & Franklin Phase 2",
 };
 
