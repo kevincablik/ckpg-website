@@ -35,8 +35,8 @@ export const seventhAndFranklin: FeaturedProject = {
   ],
   bullets: [],
   image: {
-    src: "/images/seventh-franklin-aerial-golden-hour.jpg",
-    alt: "Aerial view of Seventh & Franklin at golden hour in Downtown Boise, the historic residence and contemporary townhomes at the street corner, with the Idaho State Capitol and skyline beyond.",
+    src: "/images/seventh-franklin-street-dawn.jpg",
+    alt: "Seventh & Franklin townhomes at dawn on 7th Street, with the Capitol beyond.",
   },
   href: "/projects/seventh-franklin",
   externalUrl: "https://seventhandfranklin.com",

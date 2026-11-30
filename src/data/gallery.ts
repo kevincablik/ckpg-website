@@ -1,7 +1,6 @@
 import type { ImageMetadata } from "astro";
 
-import seventhFranklinAerialGoldenHour from "../assets/images/seventh-franklin-aerial-golden-hour.jpg";
-import seventhFranklinAerialTile from "../assets/images/seventh-franklin-aerial-tile.jpg";
+import seventhFranklinStreetDawn from "../assets/images/seventh-franklin-street-dawn.jpg";
 import seventhFranklinPhase1Dawn from "../assets/images/seventh-franklin-phase1-dawn.jpg";
 import seventhFranklinPhase1Dusk from "../assets/images/seventh-franklin-phase1-dusk.jpg";
 import seventhFranklinPhase1Street from "../assets/images/seventh-franklin-phase1-street.jpg";
@@ -70,14 +69,14 @@ export type GalleryImage = {
 };
 
 export const seventhFranklinHero: GalleryImage = {
-  src: seventhFranklinAerialGoldenHour,
-  alt: "Aerial view of Seventh & Franklin at golden hour in Downtown Boise, the historic residence and contemporary townhomes at the street corner, with the Idaho State Capitol and skyline beyond.",
+  src: seventhFranklinStreetDawn,
+  alt: "Seventh & Franklin townhomes at dawn on 7th Street, with the Capitol beyond.",
   caption: "Seventh & Franklin",
 };
 
 export const seventhFranklinCover: GalleryImage = {
-  src: seventhFranklinAerialTile,
-  alt: "Aerial view of Seventh & Franklin in Downtown Boise, the historic residence and contemporary townhomes on the corner lot.",
+  src: seventhFranklinStreetDawn,
+  alt: "Seventh & Franklin townhomes at dawn on 7th Street, with the Capitol beyond.",
   caption: "Seventh & Franklin",
 };
 
